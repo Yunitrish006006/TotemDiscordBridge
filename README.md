@@ -8,25 +8,25 @@ TotemDiscordBridge 將 Minecraft 聊天、玩家動態、管理稽核、公開�
 Minecraft Server → TotemDiscordBridge → Worker → Discord
 ```
 
-目前候選版本為 **0.1.14**，需要 TotemCore **0.7.x**。
+目前候選版本為 **0.1.16**，需要 TotemCore **0.7.x**。
 
 ## 安裝
 
 Server 放入：
 
-1. Fabric API `0.160.5+26.3`
+1. Fabric API `0.169.4+26.4`
 2. TotemCore `0.7.x`
-3. TotemDiscordBridge `0.1.11`
+3. TotemDiscordBridge `0.1.16`
 
 需要遊戲內設定 GUI 的管理員 Client 也必須安裝相同三個 JAR。只用
 設定檔與 Server 指令時，一般玩家 Client 不需要 Bridge。
 
 | 項目 | 需求 |
 | --- | --- |
-| Minecraft | 26.3 |
-| Fabric Loader | 0.19.5+ |
+| Minecraft | 26.4 |
+| Fabric Loader | 0.20.1+ |
 | Java | 25+ |
-| 必要 Totem 模組 | `totem-core >=0.7.0 <0.8.0` |
+| 必要 Totem 模組 | `totem-core >=0.7.23 <0.8.0` |
 
 Bridge 不要求 Remnant、Automata、Nexus 或 Locksmith。舊整合 JAR 不應再與
 獨立 TotemDiscordBridge 並用。

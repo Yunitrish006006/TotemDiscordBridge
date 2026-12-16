@@ -1,17 +1,13 @@
 package dev.totem.discord.network;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.NameAndId;
+import net.minecraft.server.permissions.Permissions;
 
 final class PayloadPermissionChecks {
     private PayloadPermissionChecks() {
     }
 
     static boolean canManageServerConfiguration(ServerPlayer player) {
-        if (player.getAbilities().instabuild || player.isCreative()) {
-            return true;
-        }
-
         var server = player.level().getServer();
         if (server == null) {
             return false;
@@ -24,7 +20,7 @@ final class PayloadPermissionChecks {
             }
         }
 
-        return server.getPlayerList().isOp(new NameAndId(player.getGameProfile()));
+        return player.createCommandSourceStack().permissions().hasPermission(Permissions.COMMANDS_ADMIN);
     }
 }
 

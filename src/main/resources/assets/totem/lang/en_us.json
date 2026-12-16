@@ -2,7 +2,7 @@
   "key.totem.discord_config": "Open Discord Bridge Configuration",
   "message.totem.discord_config.title": "Discord Bridge Configuration",
   "message.totem.discord_config.description_1": "Configure the bridge between the server and Discord.",
-  "message.totem.discord_config.description_2": "The Worker URL and API key are sent only to administrators.",
+  "message.totem.discord_config.description_2": "Only administrators can manage the Worker URL and API key.",
   "message.totem.discord_config.description_3": "Changes are saved on the server.",
   "message.totem.discord_config.basic_settings": "Basic Settings",
   "message.totem.discord_config.api_key_note": "The API key is handled as a secret.",

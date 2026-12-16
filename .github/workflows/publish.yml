@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Yunitrish006006/TotemCore
-          ref: 424b90dc3929caa8c1afcfca7e63c50a64bde669
+          ref: b752da8effa78be92c6ce1d1cefef0931ad3f4d3
           path: .lockstep/TotemCore
           persist-credentials: false
 
@@ -38,9 +38,9 @@ jobs:
         run: |
           set -euo pipefail
           chmod +x .lockstep/TotemCore/gradlew gradlew
-          test "$(git -C .lockstep/TotemCore rev-parse HEAD)" = '424b90dc3929caa8c1afcfca7e63c50a64bde669'
-          ./.lockstep/TotemCore/gradlew -p .lockstep/TotemCore jar --no-daemon --stacktrace
-          test "$(sed -n 's/^mod_version=//p' .lockstep/TotemCore/gradle.properties)" = '0.7.23'
+          test "$(git -C .lockstep/TotemCore rev-parse HEAD)" = 'b752da8effa78be92c6ce1d1cefef0931ad3f4d3'
+          ./.lockstep/TotemCore/gradlew -p .lockstep/TotemCore jar --init-script "${GITHUB_WORKSPACE}/.github/scripts/repositories.gradle" --no-daemon --stacktrace
+          test "$(sed -n 's/^mod_version=//p' .lockstep/TotemCore/gradle.properties)" = '0.7.25'
 
       - name: Publish package
         shell: bash
@@ -52,4 +52,4 @@ jobs:
           core_version="$(sed -n 's/^mod_version=//p' .lockstep/TotemCore/gradle.properties)"
           core_jar="${GITHUB_WORKSPACE}/.lockstep/TotemCore/build/libs/totem-core-${core_version}.jar"
           test -f "$core_jar"
-          ./gradlew -PtotemCoreJar="$core_jar" test publish --no-daemon --stacktrace
+          ./gradlew -PtotemCoreJar="$core_jar" test publish --init-script "${GITHUB_WORKSPACE}/.github/scripts/repositories.gradle" --no-daemon --stacktrace

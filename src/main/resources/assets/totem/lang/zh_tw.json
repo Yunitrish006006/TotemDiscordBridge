@@ -2,7 +2,7 @@
   "key.totem.discord_config": "開啟 Discord Bridge 設定",
   "message.totem.discord_config.title": "Discord Bridge 設定",
   "message.totem.discord_config.description_1": "設定伺服器與 Discord 之間的橋接服務。",
-  "message.totem.discord_config.description_2": "Worker URL 與 API 金鑰只會傳送給管理員。",
+  "message.totem.discord_config.description_2": "只有管理員能管理 Worker URL 與 API 金鑰。",
   "message.totem.discord_config.description_3": "變更會儲存在伺服器上。",
   "message.totem.discord_config.basic_settings": "基本設定",
   "message.totem.discord_config.api_key_note": "API 金鑰會以機密資料處理。",

@@ -1,0 +1,12 @@
+{
+  "version": "0.1.16",
+  "java": 25,
+  "minecraft": "26.4",
+  "artifact": "totem-discord-bridge-0.1.16.jar",
+  "sha512": "58c8cf97ccd2bfa191e0068947c32ec6cd7a21eea6d3eb7c3597fe1d5c9a8d243808bf02692116344a2ab54ac52ed9bec5f172ec86633663ea3a39ca2c137c78",
+  "core_version": "0.7.25",
+  "core_source_commit": "b752da8effa78be92c6ce1d1cefef0931ad3f4d3",
+  "core_artifact_sha512": "698af3bb2e0d8f8638865cda2d70cfdd8efb858920aeab36ddda9605a5852da020259d721341844ea193eaa4ddbf8db884c4f4221234135acbc0977bbd8815c2",
+  "validation_scope": "Local Java 25 versioned JAR assembled; exact-source CI remains mandatory before merge or release.",
+  "independent_review": "Independent review performed; exact-source CI remains pending."
+}

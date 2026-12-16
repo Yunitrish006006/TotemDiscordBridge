@@ -46,7 +46,7 @@ public final class DiscordPayloadRegistration {
                         context.player(), payload.action(), payload.channelId(), payload.channelName()));
     }
 
-    private static void handleConfigRequest(ServerPlayer player) {
+    static void handleConfigRequest(ServerPlayer player) {
         if (!PayloadPermissionChecks.canManageServerConfiguration(player)) {
             player.sendSystemMessage(Component.translatable("message.totem.discord_config.permission_view").withStyle(ChatFormatting.RED));
             LOGGER.warn("[DiscordBridge] 玩家 {} 嘗試未授權讀取設定", player.getName().getString());
@@ -55,7 +55,7 @@ public final class DiscordPayloadRegistration {
         sendDiscordConfigTo(player);
     }
 
-    private static void handleConfigSave(
+    static void handleConfigSave(
             ServerPlayer player,
             boolean enabled,
             String workerUrl,
@@ -71,14 +71,14 @@ public final class DiscordPayloadRegistration {
             player.sendSystemMessage(Component.translatable("message.totem.discord_config.settings_updated").withStyle(ChatFormatting.GREEN));
             sendDiscordConfigTo(player);
         } catch (IllegalArgumentException exception) {
-            player.sendSystemMessage(Component.literal(exception.getMessage()).withStyle(ChatFormatting.RED));
+            player.sendSystemMessage(Component.translatable("message.totem.discord_config.update_failed").withStyle(ChatFormatting.RED));
         } catch (Exception exception) {
-            player.sendSystemMessage(Component.translatable("message.totem.discord_config.update_failed", exception.getMessage()).withStyle(ChatFormatting.RED));
-            LOGGER.error("[DiscordBridge] 更新設定失敗", exception);
+            player.sendSystemMessage(Component.translatable("message.totem.discord_config.update_failed").withStyle(ChatFormatting.RED));
+            LOGGER.error("[DiscordBridge] 更新設定失敗 ({})", exception.getClass().getSimpleName());
         }
     }
 
-    private static void handleChannelManagement(
+    static void handleChannelManagement(
             ServerPlayer player,
             String action,
             String channelId,
@@ -101,10 +101,10 @@ public final class DiscordPayloadRegistration {
             }
             sendDiscordConfigTo(player);
         } catch (IllegalArgumentException exception) {
-            player.sendSystemMessage(Component.literal(exception.getMessage()).withStyle(ChatFormatting.RED));
+            player.sendSystemMessage(Component.translatable("message.totem.discord_config.operation_failed").withStyle(ChatFormatting.RED));
         } catch (Exception exception) {
-            player.sendSystemMessage(Component.translatable("message.totem.discord_config.operation_failed", exception.getMessage()).withStyle(ChatFormatting.RED));
-            LOGGER.error("[DiscordBridge] 管理頻道失敗", exception);
+            player.sendSystemMessage(Component.translatable("message.totem.discord_config.operation_failed").withStyle(ChatFormatting.RED));
+            LOGGER.error("[DiscordBridge] 管理頻道失敗 ({})", exception.getClass().getSimpleName());
         }
     }
 

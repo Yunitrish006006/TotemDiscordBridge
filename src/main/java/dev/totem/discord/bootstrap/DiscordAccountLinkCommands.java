@@ -1,7 +1,7 @@
 package dev.totem.discord.bootstrap;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import dev.totem.discord.domain.DiscordLocalizationService;
 import dev.totem.discord.transport.DiscordAccountLinkResult;
 import dev.totem.discord.transport.DiscordAccountLinkService;
@@ -20,17 +20,26 @@ final class DiscordAccountLinkCommands {
     private DiscordAccountLinkCommands() {
     }
 
+    @SuppressWarnings("unchecked")
+    private static java.util.function.Predicate<CommandSourceStack> playersOnly() {
+        // Fabric adds PermissionContextOwner to CommandSourceStack at runtime.
+        return (java.util.function.Predicate<CommandSourceStack>) (java.util.function.Predicate<?>)
+                net.fabricmc.fabric.api.permission.v1.PermissionPredicates.custom(
+                        context -> context.get(net.fabricmc.fabric.api.permission.v1.PermissionContext.ENTITY) instanceof ServerPlayer,
+                        false);
+    }
+
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("discordlink")
-                .requires(source -> source.getEntity() instanceof ServerPlayer)
+                .requires(playersOnly())
                 .then(Commands.literal("verify")
-                        .then(Commands.argument("code", StringArgumentType.word())
+                        .then(Commands.argument("code", StringArgument.word())
                                 .executes(context -> start(
                                         context.getSource(),
                                         DiscordAccountLinkService.verify(
                                                 context.getSource().getPlayerOrException().getUUID(),
                                                 context.getSource().getPlayerOrException().getGameProfile().name(),
-                                                StringArgumentType.getString(context, "code")
+                                                StringArgument.getString(context, "code")
                                         ),
                                         "discord.totem.account_link.verifying"
                                 ))))

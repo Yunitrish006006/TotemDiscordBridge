@@ -1,9 +1,9 @@
-plugins { id 'fabric-loom' version '1.17.12'; id 'maven-publish' }
+plugins { id 'fabric-loom' version '1.19.7'; id 'maven-publish' }
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
 def totemCoreJar = file(providers.gradleProperty('totemCoreJar')
-        .getOrElse('../TotemCore/build/libs/totem-core-0.7.22.jar'))
+        .getOrElse('../TotemCore/build/libs/totem-core-0.7.25.jar'))
 
 loom {
     mods {
@@ -17,7 +17,16 @@ loom {
         }
     }
 }
-repositories { mavenCentral(); maven { url = 'https://repo.codemc.io/repository/relativitymc/' } }
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'totem-discord-bridge-gametest'
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = true
+    }
+}
+repositories { maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral(); maven { url = 'https://repo.codemc.io/repository/relativitymc/' } }
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "org.relativitymc:modern-yarn:${project.yarn_mappings}:v2"
@@ -25,6 +34,7 @@ dependencies {
     // Fabric API is a required external mod (declared in fabric.mod.json),
     // rather than a bundled runtime dependency.
     compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    runtimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     modImplementation files(totemCoreJar)
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -97,6 +107,30 @@ java { withSourcesJar(); sourceCompatibility = JavaVersion.VERSION_25; targetCom
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+// Never delete or reuse an existing run directory: it could contain a live relay configuration.
+def isolatedGameTestDir = layout.buildDirectory.dir("run/discord-gametest-${UUID.randomUUID()}")
+def isolatedClientGameTestDir = layout.buildDirectory.dir("run/discord-client-gametest-${UUID.randomUUID()}")
+loom.runs.named('gameTest') { runDirectory.set(isolatedGameTestDir) }
+loom.runs.named('clientGameTest') { runDirectory.set(isolatedClientGameTestDir) }
+tasks.named('deleteGameTestRunDir') { enabled = false }
+tasks.named('acceptGameTestEula') { enabled = false }
+tasks.matching { it.name in ['deleteClientGameTestRunDir', 'acceptClientGameTestEula'] }.configureEach { enabled = false }
+tasks.named('runGameTest') {
+    doFirst {
+        def gameTestDir = isolatedGameTestDir.get().asFile
+        if (gameTestDir.exists()) throw new GradleException('Expected a fresh Discord GameTest directory')
+        if (!gameTestDir.mkdirs()) throw new GradleException('Could not create Discord GameTest directory')
+        new File(gameTestDir, 'eula.txt').text = 'eula=true\n'
+    }
+}
+tasks.named('runClientGameTest') {
+    doFirst {
+        def clientDir = isolatedClientGameTestDir.get().asFile
+        if (clientDir.exists()) throw new GradleException('Expected a fresh Discord client GameTest directory')
+        if (!clientDir.mkdirs()) throw new GradleException('Could not create Discord client GameTest directory')
+    }
 }
 
 tasks.named('processResources', ProcessResources) {
