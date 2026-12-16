@@ -2,7 +2,7 @@
   "key.totem.discord_config": "Discord Bridge 設定を開く",
   "message.totem.discord_config.title": "Discord Bridge 設定",
   "message.totem.discord_config.description_1": "サーバーと Discord の間のブリッジを設定します。",
-  "message.totem.discord_config.description_2": "Worker URL と API キーは管理者にのみ送信されます。",
+  "message.totem.discord_config.description_2": "Worker URL と API キーを管理できるのは管理者のみです。",
   "message.totem.discord_config.description_3": "変更はサーバーに保存されます。",
   "message.totem.discord_config.basic_settings": "基本設定",
   "message.totem.discord_config.api_key_note": "API キーは秘密情報として扱われます。",

@@ -15,8 +15,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
@@ -104,19 +104,20 @@ public final class TotemDiscordBridgeBootstrap {
     /** Adds the complete Discord command tree to the compatibility bundle dispatcher. */
     public static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         DiscordAccountLinkCommands.register(dispatcher);
-        var root = Commands.literal("discordbridge").requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN));
+        var root = Commands.literal("discordbridge").requires(
+                Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(Permissions.COMMANDS_ADMIN)));
         root.then(Commands.literal("reload").executes(context -> {
                     DiscordTransportService.reload();
                     context.getSource().sendSuccess(() -> Component.translatable("message.totem.discord_config.reloaded").withStyle(ChatFormatting.GREEN), true);
                     return 1;
                 }));
-        root.then(Commands.literal("set").then(Commands.argument("enabled", BoolArgumentType.bool())
-                        .then(Commands.argument("workerUrl", StringArgumentType.string())
-                                .then(Commands.argument("apiKey", StringArgumentType.string()).executes(context -> updateConfig(context))))));
+        root.then(Commands.literal("set").then(Commands.argument("enabled", BooleanArgument.bool())
+                        .then(Commands.argument("workerUrl", StringArgument.string())
+                                .then(Commands.argument("apiKey", StringArgument.string()).executes(context -> updateConfig(context))))));
         var channel = Commands.literal("channel");
-        channel.then(Commands.literal("add").then(Commands.argument("channelId", StringArgumentType.string())
-                .then(Commands.argument("channelName", StringArgumentType.string()).executes(context -> addChannel(context)))));
-        channel.then(Commands.literal("remove").then(Commands.argument("channelId", StringArgumentType.string()).executes(context -> removeChannel(context))));
+        channel.then(Commands.literal("add").then(Commands.argument("channelId", StringArgument.string())
+                .then(Commands.argument("channelName", StringArgument.string()).executes(context -> addChannel(context)))));
+        channel.then(Commands.literal("remove").then(Commands.argument("channelId", StringArgument.string()).executes(context -> removeChannel(context))));
         channel.then(Commands.literal("list").executes(context -> listChannels(context)));
         root.then(channel);
         dispatcher.register(root);
@@ -124,7 +125,7 @@ public final class TotemDiscordBridgeBootstrap {
 
     private static int updateConfig(com.mojang.brigadier.context.CommandContext<CommandSourceStack> context) {
         try {
-            DiscordTransportService.updateConfig(BoolArgumentType.getBool(context, "enabled"), StringArgumentType.getString(context, "workerUrl"), StringArgumentType.getString(context, "apiKey"));
+            DiscordTransportService.updateConfig(BooleanArgument.getBool(context, "enabled"), StringArgument.getString(context, "workerUrl"), StringArgument.getString(context, "apiKey"));
             context.getSource().sendSuccess(() -> Component.translatable("message.totem.discord_config.settings_updated").withStyle(ChatFormatting.GREEN), true);
             return 1;
         } catch (Exception exception) { return commandFailure(context, "message.totem.discord_config.update_failed", exception); }
@@ -132,15 +133,15 @@ public final class TotemDiscordBridgeBootstrap {
 
     private static int addChannel(com.mojang.brigadier.context.CommandContext<CommandSourceStack> context) {
         try {
-            String name = StringArgumentType.getString(context, "channelName");
-            DiscordTransportService.addChannel(StringArgumentType.getString(context, "channelId"), name);
+            String name = StringArgument.getString(context, "channelName");
+            DiscordTransportService.addChannel(StringArgument.getString(context, "channelId"), name);
             context.getSource().sendSuccess(() -> Component.translatable("message.totem.discord_config.channel_added", name).withStyle(ChatFormatting.GREEN), true);
             return 1;
         } catch (Exception exception) { return commandFailure(context, "message.totem.discord_config.channel_add_failed", exception); }
     }
 
     private static int removeChannel(com.mojang.brigadier.context.CommandContext<CommandSourceStack> context) {
-        String id = StringArgumentType.getString(context, "channelId");
+        String id = StringArgument.getString(context, "channelId");
         try { DiscordTransportService.removeChannel(id); context.getSource().sendSuccess(() -> Component.translatable("message.totem.discord_config.channel_removed", id).withStyle(ChatFormatting.GREEN), true); return 1;
         } catch (Exception exception) { return commandFailure(context, "message.totem.discord_config.channel_remove_failed", exception); }
     }
@@ -153,7 +154,7 @@ public final class TotemDiscordBridgeBootstrap {
     }
 
     private static int commandFailure(com.mojang.brigadier.context.CommandContext<CommandSourceStack> context, String key, Exception exception) {
-        context.getSource().sendFailure(Component.translatable(key, exception.getMessage()).withStyle(ChatFormatting.RED));
+        context.getSource().sendFailure(Component.translatable(key).withStyle(ChatFormatting.RED));
         return 0;
     }
 

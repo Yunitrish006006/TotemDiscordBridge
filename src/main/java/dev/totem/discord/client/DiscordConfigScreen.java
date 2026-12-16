@@ -19,8 +19,8 @@ public class DiscordConfigScreen extends Screen {
     private static final int PANEL_MARGIN = 10;
     private static final int FIELD_GAP = 10;
     private static final int TOP_SECTION_Y = 72;
-    private static final int CHANNEL_SECTION_Y = 190;
-    private static final int CHANNEL_GRID_TOP = 256;
+    private static final int CHANNEL_SECTION_Y = 212;
+    private static final int CHANNEL_GRID_TOP = 308;
     private static final int CHANNEL_ROW_HEIGHT = 24;
     private static final int CHANNEL_ROW_GAP = 6;
     private static final int CHANNEL_DELETE_WIDTH = 40;
@@ -117,12 +117,12 @@ public class DiscordConfigScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor extractor) {
         // 不使用預設的全畫面暗化背景，避免整個介面都被遮住
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor extractor) {
         int centerX = this.width / 2;
         int panelX = getPanelX();
         int contentX = getContentX();
@@ -142,7 +142,7 @@ public class DiscordConfigScreen extends Screen {
             }
         }
 
-        super.extractRenderState(extractor, mouseX, mouseY, partialTick);
+        super.extractRenderState(extractor);
 
         // 標題與說明
         drawCenteredText(extractor, this.title.getString(), centerX, 10 + yOffset, 0xFFFFFFFF);
@@ -360,7 +360,7 @@ public class DiscordConfigScreen extends Screen {
     }
 
     private Component enabledButtonText() {
-        return discordText("enabled_state", discordText(this.enabled ? "yes" : "no"));
+        return discordText("enabled", discordText(this.enabled ? "yes" : "no"));
     }
 
     private void drawCenteredText(GuiGraphicsExtractor extractor, String text, int centerX, int y, int color) {

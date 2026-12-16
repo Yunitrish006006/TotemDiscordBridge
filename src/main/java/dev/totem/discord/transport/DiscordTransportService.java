@@ -126,7 +126,7 @@ public class DiscordTransportService {
 
         channels.add(new DiscordChannel(normalizedId, normalizedName));
         saveChannelsToFile();
-        LOGGER.info("[DiscordTransportService] 已添加頻道: {} ({})", normalizedName, normalizedId);
+        LOGGER.info("[DiscordTransportService] 已添加頻道");
     }
 
     public static synchronized void removeChannel(String channelId) throws IOException {
@@ -142,7 +142,7 @@ public class DiscordTransportService {
         }
 
         saveChannelsToFile();
-        LOGGER.info("[DiscordTransportService] 已移除頻道: {}", normalizedId);
+        LOGGER.info("[DiscordTransportService] 已移除頻道");
     }
 
     public static synchronized void reload() {
@@ -213,13 +213,13 @@ public class DiscordTransportService {
             }
 
             if (enabled) {
-                LOGGER.info("[DiscordTransportService] 已啟用，Worker URL: {}", workerUrl);
+                LOGGER.info("[DiscordTransportService] 已啟用");
                 LOGGER.info("[DiscordTransportService] 已配置 {} 個頻道", channels.size());
             } else {
                 LOGGER.info("[DiscordTransportService] 功能已停用");
             }
         } catch (Exception e) {
-            LOGGER.error("[DiscordTransportService] 讀取設定檔失敗", e);
+            LOGGER.error("[DiscordTransportService] 讀取設定檔失敗 ({})", e.getClass().getSimpleName());
             enabled = false;
         }
     }
@@ -244,7 +244,7 @@ public class DiscordTransportService {
                 ).toString();
 
                 String url = workerUrl + "/api/mc/chat";
-                LOGGER.info("[DiscordTransportService] 發送請求到: {}", url);
+                LOGGER.debug("[DiscordTransportService] 發送請求");
 
                 HttpURLConnection conn = (HttpURLConnection) new URL(url).openConnection();
                 conn.setRequestMethod("POST");
@@ -268,20 +268,20 @@ public class DiscordTransportService {
                 if (responseCode >= 200 && responseCode < 300) {
                     if (responseHasDiscordFailures(responseBody)) {
                         recordDeliveryFailure(event);
-                        LOGGER.warn("[DiscordTransportService] Discord 端部分或全部發送失敗 (HTTP {}): {}", responseCode, responseBody);
+                        LOGGER.warn("[DiscordTransportService] Discord 端部分或全部發送失敗 (HTTP {})", responseCode);
                     } else {
                         recordDeliverySuccess();
-                        LOGGER.info("[DiscordTransportService] 發送成功 (HTTP {}): {}", responseCode, responseBody);
+                        LOGGER.info("[DiscordTransportService] 發送成功 (HTTP {})", responseCode);
                     }
                 } else {
                     recordDeliveryFailure(event);
-                    LOGGER.warn("[DiscordTransportService] 發送失敗 (HTTP {}): {}", responseCode, responseBody);
+                    LOGGER.warn("[DiscordTransportService] 發送失敗 (HTTP {})", responseCode);
                 }
 
                 conn.disconnect();
             } catch (Exception e) {
                 recordDeliveryFailure(event);
-                LOGGER.error("[DiscordTransportService] 發送訊息失敗: {}", e.getMessage(), e);
+                LOGGER.error("[DiscordTransportService] 發送訊息失敗 ({})", e.getClass().getSimpleName());
             }
         });
     }
@@ -338,19 +338,19 @@ public class DiscordTransportService {
             if (responseCode >= 200 && responseCode < 300) {
                 if (responseHasDiscordFailures(responseBody)) {
                     recordDeliveryFailure("server_status");
-                    LOGGER.warn("[DiscordTransportService] Discord 端狀態回報部分或全部失敗 (HTTP {}): {}", responseCode, responseBody);
+                    LOGGER.warn("[DiscordTransportService] Discord 端狀態回報部分或全部失敗 (HTTP {})", responseCode);
                 } else {
                     recordDeliverySuccess();
-                    LOGGER.info("[DiscordTransportService] 狀態回報成功 (HTTP {}): {}", responseCode, responseBody);
+                    LOGGER.info("[DiscordTransportService] 狀態回報成功 (HTTP {})", responseCode);
                 }
             } else {
                 recordDeliveryFailure("server_status");
-                LOGGER.warn("[DiscordTransportService] 狀態回報失敗 (HTTP {}): {}", responseCode, responseBody);
+                LOGGER.warn("[DiscordTransportService] 狀態回報失敗 (HTTP {})", responseCode);
             }
             conn.disconnect();
         } catch (Exception e) {
             recordDeliveryFailure("server_status");
-            LOGGER.warn("[DiscordTransportService] 回報狀態失敗: {}", e.getMessage());
+            LOGGER.warn("[DiscordTransportService] 回報狀態失敗 ({})", e.getClass().getSimpleName());
         }
     }
 
@@ -387,11 +387,11 @@ public class DiscordTransportService {
                 LOGGER.debug("[DiscordTransportService] Presence 更新成功 (HTTP {})", responseCode);
             } else {
                 recordDeliveryFailure("presence");
-                LOGGER.warn("[DiscordTransportService] Presence 更新失敗 (HTTP {}): {}", responseCode, responseBody);
+                LOGGER.warn("[DiscordTransportService] Presence 更新失敗 (HTTP {})", responseCode);
             }
         } catch (Exception e) {
             recordDeliveryFailure("presence");
-            LOGGER.warn("[DiscordTransportService] Presence 更新失敗: {}", e.getMessage());
+            LOGGER.warn("[DiscordTransportService] Presence 更新失敗 ({})", e.getClass().getSimpleName());
         } finally {
             if (conn != null) conn.disconnect();
         }
