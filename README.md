@@ -1,5 +1,7 @@
 # TotemDiscordBridge
 
+**0.1.16 · Minecraft 26.4** · [GitHub Releases](https://github.com/Yunitrish006006/TotemDiscordBridge/releases) · [更新紀錄](CHANGELOG.md)
+
 TotemDiscordBridge 將 Minecraft 聊天、玩家動態、管理稽核、公開事件與
 伺服器狀態送到外部 Worker，再由 Worker 轉送 Discord Webhook 或 Bot
 頻道。
@@ -8,14 +10,16 @@ TotemDiscordBridge 將 Minecraft 聊天、玩家動態、管理稽核、公開�
 Minecraft Server → TotemDiscordBridge → Worker → Discord
 ```
 
-目前候選版本為 **0.1.16**，需要 TotemCore **0.7.x**。
+目前版本為 **0.1.16**，需要 TotemCore `>=0.7.23 <0.8.0`。
 
 ## 安裝
+
+升級時請移除舊版，將 `totem-discord-bridge-0.1.16.jar` 與下列相依模組放進 `mods`。
 
 Server 放入：
 
 1. Fabric API `0.169.4+26.4`
-2. TotemCore `0.7.x`
+2. [TotemCore](https://github.com/Yunitrish006006/TotemCore/releases/tag/v0.7.25) `0.7.25`
 3. TotemDiscordBridge `0.1.16`
 
 需要遊戲內設定 GUI 的管理員 Client 也必須安裝相同三個 JAR。只用
